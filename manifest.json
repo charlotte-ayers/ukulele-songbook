@@ -1,0 +1,1 @@
+{"name": "Charlotte's Songbook", "short_name": "Songbook", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#faf7ef", "theme_color": "#faf7ef", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
