@@ -1,0 +1,26 @@
+function extractSheet(doc, url, selection='') {
+  const chord=/^[A-G](?:[#b♯♭])?(?:m(?:aj|in)?|maj|min|sus|add|dim|aug|\+|°|ø)?\d*(?:(?:sus|add|dim|aug|maj)\d*)?(?:\/[A-G][#b♯♭]?)?$/;
+  const clean=t=>String(t||'').replace(/\r\n?/g,'\n').replace(/\u00a0/g,' ').replace(/♯/g,'#').replace(/♭/g,'b');
+  const count=t=>clean(t).split('\n').filter(l=>{let a=l.trim().split(/\s+|[|:]+/).filter(x=>x&&!/^(?:x\d+|\d+x|\d+|%|[-–—]+)$/i.test(x));return a.length&&a.every(x=>chord.test(x))}).length;
+  const inline=t=>(String(t).match(/\[[A-G][#b]?(?:m|maj|sus|add|dim|aug)?\d*\]/g)||[]).length;
+  const textOf=n=>{let c=n.cloneNode(true);c.querySelectorAll('script,style,button,select,svg,iframe,ins,aside,nav,[hidden]').forEach(x=>x.remove());c.querySelectorAll('br').forEach(x=>x.replaceWith(doc.createTextNode('\n')));return clean(c.textContent)};
+  let candidates=[]; if(selection.trim())candidates.push({text:clean(selection),priority:100});
+  for(const n of doc.querySelectorAll('pre,[class*="chord-sheet"],[class*="chord_sheet"],[class*="song-sheet"],[class*="song_sheet"],#song, #chords, .ut-song, .song-body, .chord-sheet, [class*="songtext"], [class*="song-text"]')){
+    let text=textOf(n);candidates.push({text,priority:0}); if(n.innerText&&n.innerText!==text)candidates.push({text:clean(n.innerText),priority:0});
+  }
+  candidates=candidates.map(c=>({...c,score:count(c.text)+inline(c.text)})).filter(c=>c.score>=3&&c.text.length<100000&&c.text.split('\n').length>=4).sort((a,b)=>(b.priority+b.score)-(a.priority+a.score)||a.text.length-b.text.length);
+  if(!candidates.length)throw Error('Could not identify a chord sheet. Select the sheet text in Safari, or copy and paste it manually.');
+  let body=candidates[0].text.replace(/(?:This arrangement is its contributor|This arrangement is the original work|This arrangement was downloaded)[\s\S]*$/i,'').replace(/^[\n\r]+|[\n\r]+$/g,'');
+  const lines=body.split('\n');const nonempty=lines.filter(l=>l.trim());const indent=Math.min(...nonempty.map(l=>(l.match(/^ */)||[''])[0].length));if(indent>0&&Number.isFinite(indent))body=lines.map(l=>l.slice(Math.min(indent,(l.match(/^ */)||[''])[0].length))).join('\n');
+  const u=new URL(url);let parts=u.pathname.split('/').filter(Boolean);let pretty=t=>decodeURIComponent(t||'').replace(/[-_]+/g,' ').replace(/\b\w/g,x=>x.toUpperCase());
+  let title=doc.querySelector('h1')?.textContent.trim()||pretty(parts.at(-1)),artist=pretty(parts.at(-2));
+  let h2=[...doc.querySelectorAll('h2')].find(x=>/\bchords by\b/i.test(x.textContent));if(h2){const a=h2.querySelector('a');if(a?.textContent.trim())artist=a.textContent.trim()}
+  let key='';let m=doc.body?.textContent.match(/playing it in\s+([A-G][#b♯♭]?)\s+(major|minor)/i);if(m&&!selection)key=m[1].replace('♭','b').replace('♯','#')+(m[2].toLowerCase()==='minor'?'m':'');
+  return {format:'charlotte-songbook-link-v1',title,artist,key,text:body,source:url};
+}
+try {
+  if (!/(^|\.)ukutabs\.com$/i.test(location.hostname)) throw Error('Open a UkuTabs song in Safari first.');
+  const packet=extractSheet(document,location.href,window.getSelection()?.toString()||'');
+  packet.key=''; // The page may have been transposed; choose the displayed key in Songbook.
+  completion(JSON.stringify(packet));
+} catch(e) { completion('Songbook: '+e.message); }
