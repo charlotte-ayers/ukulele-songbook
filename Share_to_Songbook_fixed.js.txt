@@ -1,0 +1,59 @@
+function extractSheet(doc, url, selection='') {
+  const chord=/^[A-G](?:[#b♯♭])?(?:m(?:aj|in)?|maj|min|sus|add|dim|aug|\+|°|ø)?\d*(?:(?:sus|add|dim|aug|maj)\d*)?(?:\/[A-G][#b♯♭]?)?$/;
+  const clean=t=>String(t||'').replace(/\r\n?/g,'\n').replace(/\u00a0/g,' ').replace(/♯/g,'#').replace(/♭/g,'b');
+  const count=t=>clean(t).split('\n').filter(l=>{let a=l.trim().split(/\s+|[|:]+/).filter(x=>x&&!/^(?:x\d+|\d+x|\d+|%|[-–—]+)$/i.test(x));return a.length&&a.every(x=>chord.test(x))}).length;
+  const inline=t=>(String(t).match(/\[[A-G][#b]?(?:m|maj|sus|add|dim|aug)?\d*\]/g)||[]).length;
+  const textOf=n=>{let c=n.cloneNode(true);c.querySelectorAll('script,style,button,select,svg,iframe,ins,aside,nav,[hidden]').forEach(x=>x.remove());c.querySelectorAll('br').forEach(x=>x.replaceWith(doc.createTextNode('\n')));return clean(c.textContent)};
+  // Prefer full lyric lines, not the browser's word-by-word innerText.
+  const quality=t=>{
+    const lines=clean(t).split('\n').map(l=>l.trim()).filter(l=>l&&!/^(?:verse|chorus|bridge|intro|outro|interlude|solo|refrain|pre[- ]?chorus)(?:\s*\d+)?\s*:?.*$/i.test(l));
+    const lyrics=lines.filter(l=>!l.split(/\s+/).every(x=>chord.test(x)));
+    const full=lyrics.filter(l=>l.split(/\s+/).length>=3).length;
+    const fragments=lyrics.filter(l=>l.split(/\s+/).length===1).length;
+    return {full,ratio:full/Math.max(1,lyrics.length),fragmentRatio:fragments/Math.max(1,lyrics.length)};
+  };
+  // Fallback: recover the actual rendered rows and their horizontal positions.
+  const visualText=n=>{
+    const walker=doc.createTreeWalker(n,NodeFilter.SHOW_TEXT), words=[];
+    const range=doc.createRange();let node;
+    while((node=walker.nextNode())){
+      const parent=node.parentElement;
+      if(!parent||parent.closest('script,style,button,select,svg,iframe,ins,aside,nav,[hidden]'))continue;
+      const style=doc.defaultView.getComputedStyle(parent);
+      if(style.visibility==='hidden'||style.display==='none')continue;
+      for(const m of node.data.matchAll(/\S+/g)){
+        range.setStart(node,m.index);range.setEnd(node,m.index+m[0].length);
+        const r=range.getBoundingClientRect();if(!r.width||!r.height)continue;
+        words.push({word:m[0],x:r.left,y:r.top+r.height/2,h:r.height,w:r.width});
+      }
+    }
+    if(!words.length||words.length>12000)return '';
+    words.sort((a,b)=>a.y-b.y||a.x-b.x);
+    const rows=[];
+    for(const w of words){let row=rows[rows.length-1];if(!row||Math.abs(w.y-row.y)>Math.max(3,Math.min(w.h,row.h)*0.45)){row={y:w.y,h:w.h,words:[]};rows.push(row)}row.words.push(w)}
+    const widths=words.filter(w=>w.word.length>=3&&!chord.test(w.word)).map(w=>w.w/w.word.length).sort((a,b)=>a-b);
+    const cell=widths[Math.floor(widths.length/2)]||7;
+    const left=Math.min(...words.map(w=>w.x));
+    return clean(rows.map(row=>{let line='';for(const w of row.words.sort((a,b)=>a.x-b.x)){const col=Math.max(0,Math.round((w.x-left)/cell));line+=' '.repeat(Math.min(200,Math.max(line.length?1:0,col-line.length)))+w.word}return line}).join('\n'));
+  };
+  let candidates=[]; if(selection.trim())candidates.push({text:clean(selection),priority:5});
+  for(const n of doc.querySelectorAll('pre,[class*="chord-sheet"],[class*="chord_sheet"],[class*="song-sheet"],[class*="song_sheet"],#song, #chords, .ut-song, .song-body, .chord-sheet, [class*="songtext"], [class*="song-text"]')){
+    let text=textOf(n);candidates.push({text,priority:2}); if(n.innerText&&n.innerText!==text)candidates.push({text:clean(n.innerText),priority:0});
+    if(quality(text).ratio<0.55 && quality(n.innerText||'').ratio<0.55){const visual=visualText(n);if(visual)candidates.push({text:visual,priority:0})}
+  }
+  candidates=candidates.map(c=>({...c,score:count(c.text)+inline(c.text),q:quality(c.text)})).filter(c=>c.score>=3&&c.text.length<100000&&c.text.split('\n').length>=4&&c.q.full>=2&&c.q.fragmentRatio<0.65).sort((a,b)=>(b.priority+b.score+40*b.q.ratio-40*b.q.fragmentRatio)-(a.priority+a.score+40*a.q.ratio-40*a.q.fragmentRatio)||a.text.length-b.text.length);
+  if(!candidates.length)throw Error('Could not identify a chord sheet. Select the sheet text in Safari, or copy and paste it manually.');
+  let body=candidates[0].text.replace(/(?:This arrangement is its contributor|This arrangement is the original work|This arrangement was downloaded)[\s\S]*$/i,'').replace(/^[\n\r]+|[\n\r]+$/g,'');
+  const lines=body.split('\n');const nonempty=lines.filter(l=>l.trim());const indent=Math.min(...nonempty.map(l=>(l.match(/^ */)||[''])[0].length));if(indent>0&&Number.isFinite(indent))body=lines.map(l=>l.slice(Math.min(indent,(l.match(/^ */)||[''])[0].length))).join('\n');
+  const u=new URL(url);let parts=u.pathname.split('/').filter(Boolean);let pretty=t=>decodeURIComponent(t||'').replace(/[-_]+/g,' ').replace(/\b\w/g,x=>x.toUpperCase());
+  let title=doc.querySelector('h1')?.textContent.trim()||pretty(parts.at(-1)),artist=pretty(parts.at(-2));
+  let h2=[...doc.querySelectorAll('h2')].find(x=>/\bchords by\b/i.test(x.textContent));if(h2){const a=h2.querySelector('a');if(a?.textContent.trim())artist=a.textContent.trim()}
+  let key='';let m=doc.body?.textContent.match(/playing it in\s+([A-G][#b♯♭]?)\s+(major|minor)/i);if(m&&!selection)key=m[1].replace('♭','b').replace('♯','#')+(m[2].toLowerCase()==='minor'?'m':'');
+  return {format:'charlotte-songbook-link-v1',title,artist,key,text:body,source:url};
+}
+try {
+  if (!/(^|\.)ukutabs\.com$/i.test(location.hostname)) throw Error('Open a UkuTabs song in Safari first.');
+  const packet=extractSheet(document,location.href,window.getSelection()?.toString()||'');
+  packet.key=''; // The page may have been transposed; choose the displayed key in Songbook.
+  completion(JSON.stringify(packet));
+} catch(e) { completion('Songbook: '+e.message); }

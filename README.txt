@@ -1,48 +1,21 @@
-CHARLOTTE'S SONGBOOK - VERSION 2.3
+CHARLOTTE'S SONGBOOK 2.4
 
 INSTALL
-1. Export a backup from the installed Songbook before updating.
-2. Replace only index.html and sw.js in your existing GitHub Pages repo.
-3. Commit both files. Keep your existing manifest.json and icon.png.
-4. After GitHub Pages has deployed, close and reopen the home-screen app.
-   Do not uninstall the app or clear Safari data.
+1. Export a backup from the existing app before updating.
+2. In your GitHub Pages repository replace only index.html and sw.js.
+3. Commit both together, wait for Pages deployment, then close and reopen the app online.
+4. Check the library and footer version. Do not uninstall, clear browser data or replace the icon/manifest.
 
-IMPORT FROM LINK
-1. Add song > paste a full HTTPS UkuTabs song URL > Import link.
-2. If supported by the remote site, the editor loads the arrangement.
-3. If the browser blocks it, Open in Safari and use the shortcut below,
-   or copy the chord sheet and paste it in the existing editor.
-4. Check the title, artist, current key and chord alignment. Transpose if
-   desired, then Save song. The source URL is retained with the song.
+The existing localStorage key (songbookV2) and JSON song/setlist format are retained. Per-song playback preferences are stored as optional additional fields.
 
-OPTIONAL: ONE-TIME SAFARI SHARE SHORTCUT SETUP
-1. On iPhone, open Shortcuts and create a shortcut named Share to Songbook.
-2. In shortcut details, enable Show in Share Sheet. Accept Safari webpages
-   only. Add Run JavaScript on Web Page, using Shortcut Input as the page.
-3. Copy the script using the Copy shortcut script button in Songbook's
-   Add song screen (or use Share_to_Songbook_shortcut.js.txt).
-4. Replace the default script in the action with the copied script.
-5. Add Copy to Clipboard, using the JavaScript Result as its input.
-6. Enable Allow Running Scripts in Shortcuts advanced settings if needed.
-7. Open a song in Safari, tap Share > Share to Songbook, allow the script
-   if prompted, then return to the installed Songbook > Add song > Paste
-   from clipboard. If clipboard access is denied, long-press the lyrics
-   field and Paste. The app recognises the shortcut's structured data.
-8. Verify the current key manually (the site may have been transposed).
+ADD SONG
+Share to Songbook from Safari, then Add song > Paste song from clipboard. Review the title, artist, preview and optional easier chord recommendation. Save to your library or a setlist. Key detection is an estimate. The original key is kept unless you accept the suggestion or manually change it. Advanced settings contains the raw text editor, key, strumming, URL import and corrected shortcut script. Your existing working Shortcut does not need replacing.
 
-LIMITATIONS
-- Direct URL importing requires the source website to allow browser fetches
-  via CORS; no proxy is used. Live UkuTabs fetch could not be verified in
-  the build environment. The Safari shortcut's live selector behaviour and
-  actual iPhone clipboard permissions have not been tested.
-- Automated extraction can be imperfect. Check the preview before saving.
-- Only UkuTabs URLs are currently supported; manual paste still works.
-- The app keeps songs local and does not send the library to a server.
-- Use chord sheets in accordance with the site's terms and copyright.
+PLAY
+Play gives a 3-second countdown. The Now / Up next / Then diagrams follow the visible lyric row and its estimated progress; they are not audio-synchronised. Adjust Speed; the app remembers it per song. Practice mode scrolls more slowly and offers restart section, repeat section and start over. Playing settings include all chords, hide diagrams, font size, theme and strumming-only (hide tabs). A screen wake lock is requested during playback when the browser supports it.
 
-TESTS
-JavaScript syntax checked. Mobile-size Chromium tests using synthetic HTML,
-mock fetch/clipboard/storage passed for extraction, transposition, save,
-source link, preservation of old song/setlist, failure handling and URL
-validation. Real networking, iPhone Share Sheet and offline caching not
-verified in this environment.
+MELODY
+Four-string GCEA tablature present in imported text is displayed separately; numbered riff references reuse a matching definition if available. The app cannot reconstruct missing riffs from an old chord-only arrangement. Reimport the original sheet for Banana Pancakes if its saved version lacks tabs, and check the preview. Transposition of tab notes is attempted only if a same-string fret shift preserves the range and formatting; otherwise the app refuses the change. It does not calculate alternative fingerings. Some sites may omit tabs in clipboard extracts.
+
+TESTING
+JavaScript syntax checked; simulated mobile Chromium tests passed for existing backup data, packet import, key suggestion, saving/setlist membership, countdown/scroll, mode controls, saved speed, chord cue changes, tab visibility and named riff references, and page width at narrow portrait and landscape sizes. Actual iPhone Safari, real clipboard permission, wake lock, deployment and offline service-worker caching have not been verified in this environment. The service worker retains the previous caching strategy with a new version identifier.
