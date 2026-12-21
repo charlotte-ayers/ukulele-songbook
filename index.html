@@ -42,12 +42,12 @@ button:disabled{opacity:.45;cursor:default}.editor-actions{border-top:1px solid 
 body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){#graphs .cue{transition:none}}
 @media(max-height:500px) and (orientation:landscape){#graphs,#graphs[data-size=large]{--cue-height:88px;--now-diagram:56px;--next-diagram:49px}#graphs .cue small{font-size:9px}#graphs .cue .chord-name{font-size:15px}#graphs .cue.now .chord-name{font-size:17px}.play-title{min-height:36px}.play-title .plain{height:36px;min-height:36px}.play-controls button{min-height:36px}}
-</style><main><section id="home"><div class="hero"><img src="icon.png" alt=""><small>YOUR PERSONAL MUSIC LIBRARY</small><h1>Charlotte's Songbook</h1><span id="count"></span></div><div class="toolbar"><button class="primary" onclick="edit()">＋ Add song</button><button onclick="el('file').click()">Import</button><button onclick="backup()">Backup</button><input hidden id="file" type="file" accept=".json,application/json"></div><button class="settings-entry text-button" onclick="openSettings()">⚙ Settings</button><button class="tuner-entry" onclick="openTuner()"><span class="tuner-entry-icon" aria-hidden="true">&#9835;</span><span style="flex:1"><strong>Ukulele tuner</strong><small>Get all eight strings in tune</small></span><span aria-hidden="true">&#8250;</span></button><div class="sectionbar" id="collectionsHeading"><strong>Your collections</strong><button onclick="newSet()">＋ New setlist</button></div><div class="collections" id="collections"></div><div class="searchbox"><span aria-hidden="true">⌕</span><input id="search" aria-label="Search songs or artists" placeholder="Search songs or artists" oninput="library()"><button id="clearSearch" class="clear-search" aria-label="Clear search" onclick="resetSearch()" hidden>×</button></div><div class="sectionbar"><strong id="collectionTitle"></strong><button id="manage" hidden onclick="manageSet()">Manage setlist</button><span id="visibleCount" class="mini"></span></div><p class="hint">Swipe left on a song to delete it, or tap ⋯ for more options.</p><div id="list"></div><div class="footerbar"><small>Saved on this device · v2.6<br>Back up before clearing browser data.</small></div></section><section id="player" hidden><div class="sticky" id="playHeader"><div class="play-title"><button class="plain" onclick="home()" aria-label="Back to library">‹</button><div class="play-name"><h1 id="title"></h1><div id="artist"></div></div><button class="plain" onclick="el('playerSettings').hidden=!el('playerSettings').hidden" aria-label="Playing settings">⚙</button></div><div id="playerSettings" class="play-settings" hidden><div class="bar"><button id="fav" onclick="favorite(current)"></button><button onclick="edit(current)">Edit</button><button onclick="openTuner()">Tuner</button><button onclick="addSet()">Add to setlist</button><button onclick="openSettings()">Display settings</button></div><a id="playerSource" class="source-link" target="_blank" rel="noopener noreferrer" hidden>Original chord sheet ↗</a><label>Chord display <select id="chordMode" onchange="changeChordMode()"><option value="follow">Follow song</option><option value="all">All chords</option><option value="none">Hide diagrams</option></select></label><label><input type="checkbox" id="simpleMode" onchange="changeArrangement()"> Strumming only (hide tablature)</label><p class="mini">Chord cues follow scrolling, not your actual playing.</p></div><div id="graphs" aria-label="Current and upcoming chords"></div><div id="strum"></div><div class="play-controls"><button id="play" class="primary" onclick="toggle()">▶ Play</button><label>Speed <input id="speed" aria-label="Scroll speed" type="range" min="10" max="70" value="25"></label><button id="mode" onclick="switchMode()">Practice</button></div><div class="practice-controls" id="practiceTools" hidden><button onclick="restartSection()">↶ Section</button><button id="repeatButton" onclick="toggleRepeat()">Repeat off</button><button onclick="restartSong()">Start over</button></div><div id="playStatus" class="mini" aria-live="polite"></div></div><div id="lyrics" class="lyrics"></div></section><section id="editor" hidden>
+</style><main><section id="home"><div class="hero"><img src="icon.png" alt=""><small>YOUR PERSONAL MUSIC LIBRARY</small><h1>Charlotte's Songbook</h1><span id="count"></span></div><div class="toolbar"><button class="primary" onclick="edit()">＋ Add song</button><button onclick="el('file').click()">Import</button><button onclick="backup()">Backup</button><input hidden id="file" type="file" accept=".json,application/json"></div><button class="settings-entry text-button" onclick="openSettings()">⚙ Settings</button><button class="tuner-entry" onclick="openTuner()"><span class="tuner-entry-icon" aria-hidden="true">&#9835;</span><span style="flex:1"><strong>Ukulele tuner</strong><small>Get all eight strings in tune</small></span><span aria-hidden="true">&#8250;</span></button><div class="sectionbar" id="collectionsHeading"><strong>Your collections</strong><button onclick="newSet()">＋ New setlist</button></div><div class="collections" id="collections"></div><div class="searchbox"><span aria-hidden="true">⌕</span><input id="search" aria-label="Search songs or artists" placeholder="Search songs or artists" oninput="library()"><button id="clearSearch" class="clear-search" aria-label="Clear search" onclick="resetSearch()" hidden>×</button></div><div class="sectionbar"><strong id="collectionTitle"></strong><button id="manage" hidden onclick="manageSet()">Manage setlist</button><span id="visibleCount" class="mini"></span></div><p class="hint">Swipe left on a song to delete it, or tap ⋯ for more options.</p><div id="list"></div><div class="footerbar"><small>Saved on this device · v2.7<br>Back up before clearing browser data.</small></div></section><section id="player" hidden><div class="sticky" id="playHeader"><div class="play-title"><button class="plain" onclick="home()" aria-label="Back to library">‹</button><div class="play-name"><h1 id="title"></h1><div id="artist"></div></div><button class="plain" onclick="el('playerSettings').hidden=!el('playerSettings').hidden" aria-label="Playing settings">⚙</button></div><div id="playerSettings" class="play-settings" hidden><div class="bar"><button id="fav" onclick="favorite(current)"></button><button onclick="edit(current)">Edit</button><button onclick="openTuner()">Tuner</button><button onclick="addSet()">Add to setlist</button><button onclick="openSettings()">Display settings</button></div><a id="playerSource" class="source-link" target="_blank" rel="noopener noreferrer" hidden>Original chord sheet ↗</a><label>Chord display <select id="chordMode" onchange="changeChordMode()"><option value="follow">Follow song</option><option value="all">All chords</option><option value="none">Hide diagrams</option></select></label><label><input type="checkbox" id="simpleMode" onchange="changeArrangement()"> Strumming only (hide tablature)</label><p class="mini">Chord cues follow scrolling, not your actual playing.</p></div><div id="graphs" aria-label="Current and upcoming chords"></div><div id="strum"></div><div class="play-controls"><button id="play" class="primary" onclick="toggle()">▶ Play</button><label>Speed <input id="speed" aria-label="Scroll speed" type="range" min="10" max="70" value="25"></label><button id="mode" onclick="switchMode()">Practice</button></div><div class="practice-controls" id="practiceTools" hidden><button onclick="restartSection()">↶ Section</button><button id="repeatButton" onclick="toggleRepeat()">Repeat off</button><button onclick="restartSong()">Start over</button></div><div id="playStatus" class="mini" aria-live="polite"></div></div><div id="lyrics" class="lyrics"></div></section><section id="editor" hidden>
  <button onclick="leaveEditor()">‹ Back</button><h1 id="editorTitle">Add a song</h1>
  <div id="addImport" class="panel import-card">
    <h2>Import a song</h2>
-   <ol class="import-steps"><li>Find a song on UkuTabs in Safari.</li><li>Tap Share, then <strong>Share to Songbook</strong>.</li><li>Come back here and paste.</li></ol>
-   <a class="find-song" href="https://ukutabs.com/" target="_blank" rel="noopener noreferrer">Find a song on UkuTabs</a>
+   <ol class="import-steps"><li>Open a song on any chord website in Safari.</li><li>Tap Share, then <strong>Share to Songbook</strong>.</li><li>Come back here and paste.</li></ol>
+   <div class="bar"><a class="find-song" href="https://ukutabs.com/" target="_blank" rel="noopener noreferrer">UkuTabs</a><a class="find-song" href="https://chordsworld.com/" target="_blank" rel="noopener noreferrer">ChordsWorld</a></div>
    <button class="primary paste-main" onclick="pasteSongClipboard()">Paste song</button>
    <button class="text-button" onclick="showPasteBox()">Paste manually</button>
    <button id="openPastedLink" class="text-button" onclick="openSource()" hidden>Open copied song link in Safari</button>
@@ -65,7 +65,7 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{tr
    <div class="formgrid"><label>Current key <select id="ek"><option value="">Not set</option></select></label><label>Change key to <select id="target"><option value="">Keep key</option></select></label></div>
    <button onclick="applyTranspose()">Apply key change</button>
    <label>Strumming pattern <input id="es" placeholder="↓ · ↓ ↑ · ↑ ↓ ↑"></label>
-   <label>Original UkuTabs link (optional)<input id="sourceUrl" type="url" inputmode="url" autocapitalize="off" spellcheck="false"></label>
+   <label>Original song link (optional)<input id="sourceUrl" type="url" inputmode="url" autocapitalize="off" spellcheck="false"></label>
  </div>
  <div class="editor-actions"><button id="saveSong" class="primary" onclick="saveEdit()" disabled>Save song</button><button id="deleteEdit" class="danger" onclick="removeSong()">Delete song</button></div>
  </section>
@@ -80,8 +80,8 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{tr
     <label class="toggle-label">Reduce motion<input id="prefMotion" type="checkbox" onchange="savePreferences()"></label>
     <p class="mini">These preferences apply to every song. Chord cues follow the scroll position, not live audio.</p>
   </div>
-  <div class="panel settings-panel"><h2>Safari shortcut</h2><p>Already using Share to Songbook? Keep your existing shortcut. You only need to set it up once.</p>
-    <details><summary>Set up Share to Songbook (iPhone)</summary><ol class="import-steps"><li>Open Shortcuts and create Share to Songbook.</li><li>Enable Show in Share Sheet and accept Safari Web Pages only.</li><li>Add Run JavaScript on Web Page with Shortcut Input, then paste the script below.</li><li>Add Copy to Clipboard using the JavaScript Result. Allow running scripts if prompted.</li></ol><button onclick="copyShortcut()">Copy shortcut script</button><p id="shortcutStatus" role="status" class="mini"></p><textarea readonly id="shortcutCode" aria-label="Shortcut script"></textarea></details>
+  <div class="panel settings-panel"><h2>Safari shortcut</h2><p>Already using Share to Songbook? Replace the JavaScript in its Run JavaScript on Web Page action with the updated script below. The existing shortcut and Copy to Clipboard action stay the same.</p>
+    <button onclick="copyShortcut()">Copy updated shortcut script</button><p id="shortcutStatus" role="status" class="mini"></p><details id="shortcutSetup"><summary>Set up or update Share to Songbook (iPhone)</summary><ol class="import-steps"><li>Open Shortcuts and create Share to Songbook.</li><li>Enable Show in Share Sheet and accept Safari Web Pages only.</li><li>Add Run JavaScript on Web Page with Shortcut Input, then paste the script below.</li><li>Add Copy to Clipboard using the JavaScript Result. Allow running scripts if prompted.</li></ol><textarea readonly id="shortcutCode" aria-label="Shortcut script"></textarea></details>
   </div>
   <div class="panel settings-panel"><h2>Your library</h2><p>Keep a backup of songs and collections before clearing browser data.</p><button onclick="backup()">Export backup</button></div>
  </section>
@@ -198,73 +198,190 @@ function tick(t){if(frame===null)return;if(!lastFrame)lastFrame=t;let dt=Math.mi
 function toggle(){if(frame!==null||countdown!==null){stop();return}if(!playRows.length)return;el('playerSettings').hidden=true;wakeWanted=true;keepAwake();if(rowAt()===playRows.length-1&&playRows.at(-1).el.getBoundingClientRect().bottom<anchor())window.scrollTo(0,0);let n=3;el('play').textContent=n+' · Cancel';el('playStatus').textContent='Starting in '+n+'…';countdown=setInterval(()=>{n--;if(n>0){el('play').textContent=n+' · Cancel';el('playStatus').textContent='Starting in '+n+'…';return}clearInterval(countdown);countdown=null;el('playStatus').textContent='';el('play').textContent='Ⅱ Pause';lastFrame=0;scrollCarry=0;frame=requestAnimationFrame(tick)},1000)}
 el('speed').onchange=()=>{prefs.speed=Number(el('speed').value);persistPrefs()};
 
-function extractSheet(doc, url, selection='') {
-  const chord=/^[A-G](?:[#b♯♭])?(?:m(?:aj|in)?|maj|min|sus|add|dim|aug|\+|°|ø)?\d*(?:(?:sus|add|dim|aug|maj)\d*)?(?:\/[A-G][#b♯♭]?)?$/;
-  const clean=t=>String(t||'').replace(/\r\n?/g,'\n').replace(/\u00a0/g,' ').replace(/♯/g,'#').replace(/♭/g,'b');
-  const count=t=>clean(t).split('\n').filter(l=>{let a=l.trim().split(/\s+|[|:]+/).filter(x=>x&&!/^(?:x\d+|\d+x|\d+|%|[-–—]+)$/i.test(x));return a.length&&a.every(x=>chord.test(x))}).length;
-  const inline=t=>(String(t).match(/\[[A-G][#b]?(?:m|maj|sus|add|dim|aug)?\d*\]/g)||[]).length;
-  const textOf=n=>{let c=n.cloneNode(true);c.querySelectorAll('script,style,button,select,svg,iframe,ins,aside,nav,[hidden]').forEach(x=>x.remove());c.querySelectorAll('br').forEach(x=>x.replaceWith(doc.createTextNode('\n')));return clean(c.textContent)};
-  // Prefer full lyric lines, not the browser's word-by-word innerText.
-  const quality=t=>{
-    const lines=clean(t).split('\n').map(l=>l.trim()).filter(l=>l&&!/^(?:verse|chorus|bridge|intro|outro|interlude|solo|refrain|pre[- ]?chorus)(?:\s*\d+)?\s*:?.*$/i.test(l));
-    const lyrics=lines.filter(l=>!l.split(/\s+/).every(x=>chord.test(x)));
-    const full=lyrics.filter(l=>l.split(/\s+/).length>=3).length;
-    const fragments=lyrics.filter(l=>l.split(/\s+/).length===1).length;
-    return {full,ratio:full/Math.max(1,lyrics.length),fragmentRatio:fragments/Math.max(1,lyrics.length)};
+/* Runs locally on the Safari page the user explicitly shares. No requests or uploads. */
+function extractSheet(doc, url, selection) {
+  'use strict';
+  const chordRE=/^([A-G][#b]?)(?:(?:maj|min|m|dim|aug|sus|add|M|\u00b0|\+|-)?(?:[0-9]+)?(?:sus[24]|add[0-9]+|maj[0-9]+|b[0-9]+|#[0-9]+)*)(?:\/[A-G][#b]?)?$/;
+  const clean=t=>String(t||'').replace(/\r\n?/g,'\n').replace(/\u00a0/g,' ').replace(/♯/g,'#').replace(/♭/g,'b').replace(/[\u200b\u200c\u200d\ufeff]/g,'');
+  const isChord=t=>chordRE.test(clean(t).trim());
+  const section=/^\[?(?:intro|verse|chorus|bridge|ending|outro|repeat|interlude|pre[ -]?chorus|solo|instrumental|refrain|tag|post[ -]?chorus|riff)(?:[\s\d:()\-–].*)?\]?$/i;
+  const tab=/^\s*[AGCEagce]\s*[|:][|\-\d\s\/\\hHpPbBrRxX~().*<>]+$/;
+  const ignored='script,style,noscript,template,button,select,svg,iframe,ins,aside,nav,header,footer,form,[hidden],[aria-hidden="true"],[role="navigation"],[role="dialog"],.chord-diagram,.chord_container,#chords-box,.chords-box,.chord-toolbar-v2,.chord-toolbar,#comments,.comments,.chord-space,[class*="sidebar"],[class*="related-post"],[class*="recommendation"],[class*="advertisement"]';
+  const chordSelector='c-2,chord,chord-name,[data-chord],[data-chord-name],[data-chord-symbol],.chord,.chord-name,.chordName,.chord-label,.chord-text,.chord-symbol,.ut-chord,.uk-chord,.chord-link,.chord-span,[data-testid="chord"],[data-testid="chord-name"],[data-name="chord"],[data-type="chord"],[class*="chord_token"],[class*="chord-token"],[class*="ChordToken"]';
+  const block=/^(?:DIV|P|PRE|SECTION|ARTICLE|MAIN|H[1-6]|LI|UL|OL|TR|TABLE|BLOCKQUOTE|MUSIC-PART)$/;
+  const isLine=l=>{let tokens=l.trim().split(/\s+|[|:]+/).filter(x=>x&&!/^(?:x\d+|\d+x|\d+|%|[-–—]+)$/i.test(x));return tokens.length>0&&tokens.every(isChord)};
+  const computed=new WeakMap();
+  function styleOf(e){if(!e.isConnected||!doc.defaultView)return null;if(!computed.has(e))computed.set(e,doc.defaultView.getComputedStyle(e));return computed.get(e)}
+  function chordAttr(e){for(const k of ['data-chord','data-chord-name','data-chord-symbol']){let v=clean(e.getAttribute?.(k)).trim();if(isChord(v))return v}return ''}
+  function chordValue(e){
+    if(!e.matches?.(chordSelector))return '';
+    let actual=clean(e.textContent).trim();
+    if(isChord(actual))return actual;
+    if(actual)return ''; // Never replace actual lyric text with a data attribute.
+    for(const k of ['data-chord','data-chord-name','data-chord-symbol']){
+      let v=clean(e.getAttribute?.(k)).trim();if(isChord(v))return v;
+    }
+    return '';
+  }
+  function isHidden(e){
+    if(e.matches?.(ignored))return true;
+    if(e.isConnected&&doc.defaultView){
+      let s=styleOf(e);
+      if(s.display==='none'||s.visibility==='hidden')return true;
+    }
+    return false;
+  }
+  function structured(root, mark){
+    let out='',visited=0;
+    const newline=()=>{if(out&&!out.endsWith('\n'))out+='\n'};
+    function walk(n,pre=false){
+      if(++visited>40000||out.length>100000)return;
+      if(n.nodeType===3){let t=clean(n.nodeValue);out+=pre?t:t.replace(/[\n\t ]+/g,' ');return}
+      if(n.nodeType!==1&&n.nodeType!==11)return;
+      if(n.nodeType===1){
+        if(isHidden(n))return;
+        if(n.tagName==='BR'){out+='\n';return}
+        const part=n.tagName==='MUSIC-PART'||n.matches?.('.section-label,.song-section-label,.verse-label,[data-testid="section-label"]');
+        if(part){newline();out+=clean(n.textContent).trim();newline();return}
+        const val=mark?chordValue(n):'';
+        if(val){out+='['+val+']';return}
+        // A chord may be rendered in CSS above a word rather than as a text node.
+        const attr=mark?chordAttr(n):'';
+        if(attr&&!n.querySelector?.(chordSelector))out+='['+attr+']';
+        let isBlock=block.test(n.tagName);
+        if(isBlock)newline();
+        pre=pre||n.tagName==='PRE'||/^pre/.test(styleOf(n)?.whiteSpace||'');
+        for(const c of n.childNodes)walk(c,pre);
+        if(isBlock)newline();
+      }else for(const c of n.childNodes)walk(c,pre);
+    }
+    walk(root);return clean(out).replace(/^\s*\n|\n\s*$/g,'');
+  }
+  function stats(t){
+    const lines=clean(t).split('\n');let inline=0,plain=0,plainLines=0,tabs=0,lyrics=0,fragment=0,sections=0,noise=0;
+    for(let l of lines){
+      l=l.trim();if(!l)continue;
+      if(section.test(l)){sections++;continue}
+      if(tab.test(l)){tabs++;continue}
+      if(isLine(l)){plain+=l.split(/\s+|[|:]+/).filter(isChord).length;plainLines++;continue}
+      let marks=[...l.matchAll(/\[([^\]]+)\]/g)].filter(m=>isChord(m[1]));inline+=marks.length;
+      let residual=l.replace(/\[([^\]]+)\]/g,(m,c)=>isChord(c)?'':m).trim();
+      if(!residual)continue;
+      if(/^(?:capo|transpose|font size|print|download|share|log in|sign up|advertisement|popular songs|similar songs|comments|related songs|copyright|all rights reserved)\b/i.test(residual)||/^https?:\/\//.test(residual)){noise++;continue}
+      let words=residual.split(/\s+/).length;if(words>=2)lyrics++;else fragment++;
+    }
+    const events=inline+plain, useful=inline+plain+tabs;
+    return {inline,plain,plainLines,tabs,lyrics,fragment,sections,noise,events,useful,valid:(inline>=1&&lyrics+fragment>=1)||(plain>=1&&(lyrics>=1||plainLines>=2||tabs>=2))||tabs>=2};
+  }
+  const candidates=[];
+  const add=(t,priority,method)=>{
+    t=clean(t).replace(/^\n+|\n+$/g,'');if(!t.trim()||t.length>100000)return;
+    let q=stats(t);if(!q.valid)return;
+    // Weight readable lyric lines, chord density and exact sheet containers; penalise navigation text.
+    let score=priority+Math.min(q.events,120)*1.4+Math.min(q.lyrics,80)*.8+Math.min(q.tabs,48)*1.5+Math.min(q.sections,12)*2-q.noise*7-q.fragment*.8;
+    if(q.inline&&q.lyrics)score+=12;
+    candidates.push({text:t,score,q,method});
   };
-  // Fallback: recover the actual rendered rows and their horizontal positions.
-  const visualText=n=>{
-    const walker=doc.createTreeWalker(n,NodeFilter.SHOW_TEXT), words=[];
-    const range=doc.createRange();let node;
+  // Some sites put their chord labels on a separate visual row using CSS rather than
+  // markup or line breaks. Reconstruct those rows locally, only for small sheet containers.
+  function visualText(root){
+    if(!doc.defaultView||!doc.createRange||!doc.createTreeWalker||!root.isConnected)return '';
+    const walker=doc.createTreeWalker(root,4),range=doc.createRange(),words=[];let node;
     while((node=walker.nextNode())){
-      const parent=node.parentElement;
-      if(!parent||parent.closest('script,style,button,select,svg,iframe,ins,aside,nav,[hidden]'))continue;
-      const style=doc.defaultView.getComputedStyle(parent);
-      if(style.visibility==='hidden'||style.display==='none')continue;
+      const parent=node.parentElement;if(!parent||parent.closest?.(ignored)||isHidden(parent))continue;
       for(const m of node.data.matchAll(/\S+/g)){
+        if(words.length>=4000)return '';
         range.setStart(node,m.index);range.setEnd(node,m.index+m[0].length);
-        const r=range.getBoundingClientRect();if(!r.width||!r.height)continue;
-        words.push({word:m[0],x:r.left,y:r.top+r.height/2,h:r.height,w:r.width});
+        const r=range.getBoundingClientRect();if(r.width&&r.height)words.push({word:clean(m[0]),x:r.left,y:r.top+r.height/2,h:r.height,w:r.width});
       }
     }
-    if(!words.length||words.length>12000)return '';
-    words.sort((a,b)=>a.y-b.y||a.x-b.x);
-    const rows=[];
-    for(const w of words){let row=rows[rows.length-1];if(!row||Math.abs(w.y-row.y)>Math.max(3,Math.min(w.h,row.h)*0.45)){row={y:w.y,h:w.h,words:[]};rows.push(row)}row.words.push(w)}
-    const widths=words.filter(w=>w.word.length>=3&&!chord.test(w.word)).map(w=>w.w/w.word.length).sort((a,b)=>a-b);
-    const cell=widths[Math.floor(widths.length/2)]||7;
-    const left=Math.min(...words.map(w=>w.x));
-    return clean(rows.map(row=>{let line='';for(const w of row.words.sort((a,b)=>a.x-b.x)){const col=Math.max(0,Math.round((w.x-left)/cell));line+=' '.repeat(Math.min(200,Math.max(line.length?1:0,col-line.length)))+w.word}return line}).join('\n'));
-  };
-  let candidates=[]; if(selection.trim())candidates.push({text:clean(selection),priority:5});
-  for(const n of doc.querySelectorAll('pre,[class*="chord-sheet"],[class*="chord_sheet"],[class*="song-sheet"],[class*="song_sheet"],#song, #chords, .ut-song, .song-body, .chord-sheet, [class*="songtext"], [class*="song-text"]')){
-    let text=textOf(n);candidates.push({text,priority:2}); if(n.innerText&&n.innerText!==text)candidates.push({text:clean(n.innerText),priority:0});
-    if(doc.defaultView && quality(text).ratio<0.55 && quality(n.innerText||'').ratio<0.55){const visual=visualText(n);if(visual)candidates.push({text:visual,priority:0})}
+    if(!words.length)return '';
+    words.sort((a,b)=>a.y-b.y||a.x-b.x);let rows=[];
+    for(let w of words){let r=rows[rows.length-1];if(!r||Math.abs(r.y-w.y)>Math.max(3,Math.min(w.h,r.h)*.44)){r={y:w.y,h:w.h,words:[]};rows.push(r)}r.words.push(w)}
+    const widths=words.filter(w=>w.word.length>=3&&!isChord(w.word)).map(w=>w.w/w.word.length).sort((a,b)=>a-b);
+    const cell=widths[Math.floor(widths.length/2)]||7,left=Math.min(...words.map(w=>w.x));
+    return rows.map(r=>{let l='';for(const w of r.words.sort((a,b)=>a.x-b.x)){let col=Math.max(0,Math.round((w.x-left)/cell));l+=' '.repeat(Math.min(150,Math.max(l.length?1:0,col-l.length)))+w.word}return l}).join('\n');
   }
-  candidates=candidates.map(c=>({...c,score:count(c.text)+inline(c.text),q:quality(c.text)})).filter(c=>c.score>=3&&c.text.length<100000&&c.text.split('\n').length>=4&&c.q.full>=2&&c.q.fragmentRatio<0.65).sort((a,b)=>(b.priority+b.score+40*b.q.ratio-40*b.q.fragmentRatio)-(a.priority+a.score+40*a.q.ratio-40*a.q.fragmentRatio)||a.text.length-b.text.length);
-  if(!candidates.length)throw Error('Could not identify a chord sheet. Select the sheet text in Safari, or copy and paste it manually.');
-  let body=candidates[0].text.replace(/(?:This arrangement is its contributor|This arrangement is the original work|This arrangement was downloaded)[\s\S]*$/i,'').replace(/^[\n\r]+|[\n\r]+$/g,'');
-  const lines=body.split('\n');const nonempty=lines.filter(l=>l.trim());const indent=Math.min(...nonempty.map(l=>(l.match(/^ */)||[''])[0].length));if(indent>0&&Number.isFinite(indent))body=lines.map(l=>l.slice(Math.min(indent,(l.match(/^ */)||[''])[0].length))).join('\n');
-  const u=new URL(url);let parts=u.pathname.split('/').filter(Boolean);let pretty=t=>decodeURIComponent(t||'').replace(/[-_]+/g,' ').replace(/\b\w/g,x=>x.toUpperCase());
-  let title=doc.querySelector('h1')?.textContent.trim()||pretty(parts.at(-1)),artist=pretty(parts.at(-2));
-  let h2=[...doc.querySelectorAll('h2')].find(x=>/\bchords by\b/i.test(x.textContent));if(h2){const a=h2.querySelector('a');if(a?.textContent.trim())artist=a.textContent.trim()}
-  let key='';let m=doc.body?.textContent.match(/playing it in\s+([A-G][#b♯♭]?)\s+(major|minor)/i);if(m&&!selection)key=m[1].replace('♭','b').replace('♯','#')+(m[2].toLowerCase()==='minor'?'m':'');
-  return {format:'charlotte-songbook-link-v1',title,artist,key,text:body,source:url};
+  function addNode(n,priority){
+    if(!n||isHidden(n)||n.closest?.(ignored))return;
+    let explicitPre=n.tagName==='PRE';
+    // Prefer plain preformatted chord rows to bracket conversion if they already parse.
+    const p=structured(n,false),m=structured(n,true);
+    add(p,priority+(explicitPre?14:0),'structured');
+    if(m!==p)add(m,priority+(explicitPre?-5:16),'inline');
+    if(n.innerText&&n.innerText!==p)add(n.innerText,priority+(explicitPre?10:-4),'rendered text');
+    // Prefer semantic data; visual recovery is a fallback for actual chord-sheet wrappers.
+    if(priority>=60&&!stats(p).valid&&!stats(m).valid){try{add(visualText(n),priority-3,'visual rows')}catch{}}
+  }
+  // A deliberate text selection takes precedence; preserve chord markup from its DOM range.
+  const selectionText=typeof selection==='string'?selection:String(selection?.toString?.()||'');
+  if(selectionText.trim()){
+    try{if(selection?.rangeCount){let frag=selection.getRangeAt(0).cloneContents();add(structured(frag,true),1200,'selected inline');add(structured(frag,false),1180,'selected text')}}catch{}
+    add(selectionText,1160,'selected text');
+    if(!candidates.length)throw Error('No chords or tabs recognised in your selection. Select the complete chord sheet, or clear your selection and run the shortcut again.');
+  }else{
+    const seen=new Set();
+    const collect=(selector,priority,limit=80)=>{for(let n of [...doc.querySelectorAll(selector)].slice(0,limit)){if(seen.has(n))continue;seen.add(n);addNode(n,priority)}};
+    // Dedicated sheet wrappers: common markup across chord-sheet sites.
+    collect('.chord-short-code-wrap,pre.ugm, .ut-song, #song, #songtext, #chords, .js-tab-content, [data-testid="tab-content"],[data-testid="song-content"],[class*="chord-sheet"],[class*="chord_sheet"],[class*="chordSheet"],[class*="song-sheet"],[class*="song_sheet"],[class*="songtext"],[class*="song-text"],[class*="song-content"],[class*="song-lyrics"],[class*="lyrics-chords"],[class*="chords-lyrics"]',100);
+    const confident=()=>candidates.some(c=>(c.q.events>=3&&c.q.lyrics>=2||c.q.tabs>=4)&&c.q.noise<=1&&c.score>=95);
+    if(!confident())collect('pre, [class*="tablature"],[class*="tab-content"], [class*="lyrics"], [id*="lyrics"]',65);
+    // Find the shared container of explicitly marked chords even on unknown websites.
+    if(!confident()){
+    const counts=new Map();
+    for(const e of [...doc.querySelectorAll(chordSelector)].slice(0,2500)){
+      if(!(chordValue(e)||chordAttr(e))||e.closest?.(ignored))continue;
+      for(let p=e.parentElement,i=0;p&&i<7&&p!==doc.body;i++,p=p.parentElement){counts.set(p,(counts.get(p)||0)+1)}
+    }
+    for(const [n,c] of [...counts].filter(([n,c])=>c>=2&&!seen.has(n)).sort((a,b)=>b[1]-a[1]).slice(0,30)){seen.add(n);addNode(n,Math.min(54,24+c*.5))}
+    if(!confident())collect('article,main,[role="main"],.entry-content',12,12);
+    }
+    if(!candidates.length&&doc.body)addNode(doc.body,-30);
+  }
+  if(!candidates.length)throw Error('Could not recognise the chord sheet on this page. Highlight the full chords and lyrics in Safari, then run Share to Songbook again. If needed, copy a plain-text chord sheet and paste it in Songbook.');
+  candidates.sort((a,b)=>b.score-a.score||a.text.length-b.text.length);
+  let best=candidates[0],body=best.text.replace(/(?:This arrangement is its contributor|This arrangement is the original work|This arrangement was downloaded)[\s\S]*$/i,'').replace(/^\n+|\n+$/g,'');
+  // Remove a shared indentation without changing chord-to-lyric alignment.
+  let lines=body.split('\n'),nonempty=lines.filter(l=>l.trim()),indent=Math.min(...nonempty.map(l=>(l.match(/^ */)||[''])[0].length));
+  if(indent>0&&Number.isFinite(indent))body=lines.map(l=>l.slice(Math.min(indent,(l.match(/^ */)||[''])[0].length))).join('\n');
+  let u=new URL(url);if(!['https:','http:'].includes(u.protocol)||u.username||u.password)throw Error('Open a chord webpage in Safari first.');
+  const pretty=x=>{try{return decodeURIComponent(x||'').replace(/[-_]+/g,' ').trim()}catch{return ''}};
+  let raw=clean(doc.querySelector('h1')?.textContent||doc.querySelector('meta[property="og:title"]')?.content||doc.title||'').trim();
+  raw=raw.replace(/\s*\|\s*[^|]+$/,'').trim();
+  const cleanTitle=x=>String(x||'').replace(/^\s*(?:ukulele|guitar)?\s*(?:chords|tabs)\s+for\s+/i,'').replace(/\s*(?:[-–—:]\s*)?(?:(?:ukulele|guitar)\s+)?(?:chords?|tabs?|tablature)(?:\s+(?:for\s+)?(?:ukulele|guitar))?\s*$/i,'').trim();
+  let title='',artist='';
+  let by=raw.match(/^(.*?)\s+by\s+(.+)$/i),dash=raw.match(/^(.+?)\s+[-–—]\s+(.+)$/);
+  let artistLink=[...doc.querySelectorAll('a[title]')].map(a=>a.getAttribute('title')||'').find(t=>/^More from\s+/i.test(t));
+  let heading=[...doc.querySelectorAll('h2,h3')].find(e=>/\bchords by\b/i.test(e.textContent));
+  if(artistLink)artist=artistLink.replace(/^More from\s+/i,'').trim();
+  else if(heading?.querySelector('a'))artist=heading.querySelector('a').textContent.trim();
+  if(by){title=cleanTitle(by[1]);if(!artist)artist=cleanTitle(by[2])}
+  else if(dash&&artist&&dash[1].trim().toLowerCase()===artist.toLowerCase())title=cleanTitle(dash[2]);
+  else if(dash&&/(^|\.)chordsworld\.com$/i.test(u.hostname)){if(!artist)artist=dash[1].trim();title=cleanTitle(dash[2])}
+  else if(dash&&artist&&dash[2].trim().toLowerCase()===artist.toLowerCase())title=cleanTitle(dash[1]);
+  else if(dash&&/\b(?:chords?|tabs?)\s*$/i.test(dash[2])){artist=artist||dash[1].trim();title=cleanTitle(dash[2])}
+  else title=cleanTitle(raw);
+  let parts=u.pathname.split('/').filter(Boolean);
+  if(!title)title=cleanTitle(pretty(parts[parts.length-1]));
+  if(!artist&&/(^|\.)ukutabs\.com$/i.test(u.hostname)&&parts.length>=3)artist=pretty(parts[parts.length-2]).replace(/\b\w/g,m=>m.toUpperCase());
+  return {format:'charlotte-songbook-link-v1',importer:2,title:title.slice(0,250),artist:artist.slice(0,250),key:'',text:body,source:u.href};
 }
-const SHORTCUT="function extractSheet(doc, url, selection='') {\n  const chord=/^[A-G](?:[#b♯♭])?(?:m(?:aj|in)?|maj|min|sus|add|dim|aug|\\+|°|ø)?\\d*(?:(?:sus|add|dim|aug|maj)\\d*)?(?:\\/[A-G][#b♯♭]?)?$/;\n  const clean=t=>String(t||'').replace(/\\r\\n?/g,'\\n').replace(/\\u00a0/g,' ').replace(/♯/g,'#').replace(/♭/g,'b');\n  const count=t=>clean(t).split('\\n').filter(l=>{let a=l.trim().split(/\\s+|[|:]+/).filter(x=>x&&!/^(?:x\\d+|\\d+x|\\d+|%|[-–—]+)$/i.test(x));return a.length&&a.every(x=>chord.test(x))}).length;\n  const inline=t=>(String(t).match(/\\[[A-G][#b]?(?:m|maj|sus|add|dim|aug)?\\d*\\]/g)||[]).length;\n  const textOf=n=>{let c=n.cloneNode(true);c.querySelectorAll('script,style,button,select,svg,iframe,ins,aside,nav,[hidden]').forEach(x=>x.remove());c.querySelectorAll('br').forEach(x=>x.replaceWith(doc.createTextNode('\\n')));return clean(c.textContent)};\n  // Prefer full lyric lines, not the browser's word-by-word innerText.\n  const quality=t=>{\n    const lines=clean(t).split('\\n').map(l=>l.trim()).filter(l=>l&&!/^(?:verse|chorus|bridge|intro|outro|interlude|solo|refrain|pre[- ]?chorus)(?:\\s*\\d+)?\\s*:?.*$/i.test(l));\n    const lyrics=lines.filter(l=>!l.split(/\\s+/).every(x=>chord.test(x)));\n    const full=lyrics.filter(l=>l.split(/\\s+/).length>=3).length;\n    const fragments=lyrics.filter(l=>l.split(/\\s+/).length===1).length;\n    return {full,ratio:full/Math.max(1,lyrics.length),fragmentRatio:fragments/Math.max(1,lyrics.length)};\n  };\n  // Fallback: recover the actual rendered rows and their horizontal positions.\n  const visualText=n=>{\n    const walker=doc.createTreeWalker(n,NodeFilter.SHOW_TEXT), words=[];\n    const range=doc.createRange();let node;\n    while((node=walker.nextNode())){\n      const parent=node.parentElement;\n      if(!parent||parent.closest('script,style,button,select,svg,iframe,ins,aside,nav,[hidden]'))continue;\n      const style=doc.defaultView.getComputedStyle(parent);\n      if(style.visibility==='hidden'||style.display==='none')continue;\n      for(const m of node.data.matchAll(/\\S+/g)){\n        range.setStart(node,m.index);range.setEnd(node,m.index+m[0].length);\n        const r=range.getBoundingClientRect();if(!r.width||!r.height)continue;\n        words.push({word:m[0],x:r.left,y:r.top+r.height/2,h:r.height,w:r.width});\n      }\n    }\n    if(!words.length||words.length>12000)return '';\n    words.sort((a,b)=>a.y-b.y||a.x-b.x);\n    const rows=[];\n    for(const w of words){let row=rows[rows.length-1];if(!row||Math.abs(w.y-row.y)>Math.max(3,Math.min(w.h,row.h)*0.45)){row={y:w.y,h:w.h,words:[]};rows.push(row)}row.words.push(w)}\n    const widths=words.filter(w=>w.word.length>=3&&!chord.test(w.word)).map(w=>w.w/w.word.length).sort((a,b)=>a-b);\n    const cell=widths[Math.floor(widths.length/2)]||7;\n    const left=Math.min(...words.map(w=>w.x));\n    return clean(rows.map(row=>{let line='';for(const w of row.words.sort((a,b)=>a.x-b.x)){const col=Math.max(0,Math.round((w.x-left)/cell));line+=' '.repeat(Math.min(200,Math.max(line.length?1:0,col-line.length)))+w.word}return line}).join('\\n'));\n  };\n  let candidates=[]; if(selection.trim())candidates.push({text:clean(selection),priority:5});\n  for(const n of doc.querySelectorAll('pre,[class*=\"chord-sheet\"],[class*=\"chord_sheet\"],[class*=\"song-sheet\"],[class*=\"song_sheet\"],#song, #chords, .ut-song, .song-body, .chord-sheet, [class*=\"songtext\"], [class*=\"song-text\"]')){\n    let text=textOf(n);candidates.push({text,priority:2}); if(n.innerText&&n.innerText!==text)candidates.push({text:clean(n.innerText),priority:0});\n    if(doc.defaultView && quality(text).ratio<0.55 && quality(n.innerText||'').ratio<0.55){const visual=visualText(n);if(visual)candidates.push({text:visual,priority:0})}\n  }\n  candidates=candidates.map(c=>({...c,score:count(c.text)+inline(c.text),q:quality(c.text)})).filter(c=>c.score>=3&&c.text.length<100000&&c.text.split('\\n').length>=4&&c.q.full>=2&&c.q.fragmentRatio<0.65).sort((a,b)=>(b.priority+b.score+40*b.q.ratio-40*b.q.fragmentRatio)-(a.priority+a.score+40*a.q.ratio-40*a.q.fragmentRatio)||a.text.length-b.text.length);\n  if(!candidates.length)throw Error('Could not identify a chord sheet. Select the sheet text in Safari, or copy and paste it manually.');\n  let body=candidates[0].text.replace(/(?:This arrangement is its contributor|This arrangement is the original work|This arrangement was downloaded)[\\s\\S]*$/i,'').replace(/^[\\n\\r]+|[\\n\\r]+$/g,'');\n  const lines=body.split('\\n');const nonempty=lines.filter(l=>l.trim());const indent=Math.min(...nonempty.map(l=>(l.match(/^ */)||[''])[0].length));if(indent>0&&Number.isFinite(indent))body=lines.map(l=>l.slice(Math.min(indent,(l.match(/^ */)||[''])[0].length))).join('\\n');\n  const u=new URL(url);let parts=u.pathname.split('/').filter(Boolean);let pretty=t=>decodeURIComponent(t||'').replace(/[-_]+/g,' ').replace(/\\b\\w/g,x=>x.toUpperCase());\n  let title=doc.querySelector('h1')?.textContent.trim()||pretty(parts.at(-1)),artist=pretty(parts.at(-2));\n  let h2=[...doc.querySelectorAll('h2')].find(x=>/\\bchords by\\b/i.test(x.textContent));if(h2){const a=h2.querySelector('a');if(a?.textContent.trim())artist=a.textContent.trim()}\n  let key='';let m=doc.body?.textContent.match(/playing it in\\s+([A-G][#b♯♭]?)\\s+(major|minor)/i);if(m&&!selection)key=m[1].replace('♭','b').replace('♯','#')+(m[2].toLowerCase()==='minor'?'m':'');\n  return {format:'charlotte-songbook-link-v1',title,artist,key,text:body,source:url};\n}\ntry {\n  if (!/(^|\\.)ukutabs\\.com$/i.test(location.hostname)) throw Error('Open a UkuTabs song in Safari first.');\n  const packet=extractSheet(document,location.href,window.getSelection()?.toString()||'');\n  packet.key=''; // The page may have been transposed; choose the displayed key in Songbook.\n  completion(JSON.stringify(packet));\n} catch(e) { completion('Songbook: '+e.message); }\n";
+
+// The Safari script is generated from the exact same importer, avoiding version drift.
+const SHORTCUT=extractSheet.toString()+"\ntry {\n const packet=extractSheet(document,location.href,window.getSelection());\n completion(JSON.stringify(packet));\n} catch(e) { completion('Songbook: '+e.message); }\n";
 let pastedUrl=null;
-function validSource(raw){try{let u=new URL(String(raw).trim());if(u.protocol!=='https:'||!/(^|\.)ukutabs\.com$/i.test(u.hostname)||u.username||u.password||u.port||u.pathname.split('/').filter(Boolean).length<3)return null;return u}catch{return null}}
+function validSource(raw){try{let u=new URL(String(raw).trim());if(!['https:','http:'].includes(u.protocol)||!u.hostname||u.username||u.password)return null;return u}catch{return null}}
 function linkStatus(t){el('linkStatus').textContent=t}
 function showPasteBox(){el('manualPaste').hidden=false;el('eb').focus();linkStatus('Tap and hold in the song box, then choose Paste.')}
 function openSource(){if(pastedUrl)window.open(pastedUrl.href,'_blank','noopener,noreferrer')}
-function seedLink(u){let parts=u.pathname.split('/').filter(Boolean);let pretty=t=>{try{return decodeURIComponent(t).replace(/[-_]+/g,' ').replace(/\b\w/g,x=>x.toUpperCase())}catch{return t}};if(!el('et').value)el('et').value=pretty(parts.at(-1));if(!el('ea').value)el('ea').value=pretty(parts.at(-2));}
+function seedLink(u){let parts=u.pathname.split('/').filter(Boolean);let pretty=t=>{try{return decodeURIComponent(t).replace(/[-_]+/g,' ').replace(/\b\w/g,x=>x.toUpperCase())}catch{return t}};if(!el('et').value)el('et').value=pretty(parts.at(-1));if(!el('ea').value&&/(^|\.)ukutabs\.com$/i.test(u.hostname)&&parts.length>=3)el('ea').value=pretty(parts.at(-2));}
 function updateSaveState(){let lines=normalise(el('eb').value);let valid=lines.some(l=>l.trim())&&!/^https?:\/\/\S+$/i.test(el('eb').value.trim())&&(!!editing||lines.some(l=>chordLine(l)||tabLine(l)));el('saveSong').disabled=!valid||!el('et').value.trim()}
 function clearImportFeedback(){pastedUrl=null;el('openPastedLink').hidden=true;originalArrangement=null;el('restoreKey').hidden=true;el('target').value=''}
-function applyPacket(p){if(!p||p.format!=='charlotte-songbook-link-v1'||typeof p.text!=='string'||!p.text.trim()||p.text.length>100000)throw Error('Invalid Songbook clipboard data.');let u=validSource(p.source);if(!u)throw Error('Invalid UkuTabs source link.');let lines=normalise(p.text);if(!lines.some(l=>chordLine(l)||tabLine(l)))throw Error('No chord lines detected. Copy the complete chord sheet and try again.');if(el('eb').value.trim()&&el('eb').value.trim()!==p.text.trim()&&!confirm('Replace the current song text?'))return false;clearImportFeedback();el('sourceUrl').value=u.href;el('et').value=String(p.title||'').slice(0,250);el('ea').value=String(p.artist||'').slice(0,250);seedLink(u);el('ek').value=p.key||'';keyIsEstimate=!p.key;el('eb').value=lines.join('\n');el('manualPaste').hidden=!editing;previewSong();linkStatus('Song imported. Check the details and save.');return true}
-function ingestClipboard(t){t=String(t||'');if(!t.trim()){linkStatus('Clipboard is empty. Run Share to Songbook in Safari first.');return}if(t.startsWith('Songbook: ')){linkStatus(t);return}let p;try{p=JSON.parse(t)}catch{}if(p?.format==='charlotte-songbook-link-v1'){try{applyPacket(p)}catch(e){linkStatus(e.message)}return}if(t.includes('charlotte-songbook-link-v1')){linkStatus('Could not read the shortcut data. Run Share to Songbook again.');return}let u=validSource(t);if(u||/^https?:\/\/\S+$/i.test(t.trim())){pastedUrl=u;el('openPastedLink').hidden=!u;linkStatus('That’s a link, not the song. Open it in Safari, tap Share → Share to Songbook, then paste again.');return}let lines=normalise(t);if(!lines.some(l=>chordLine(l)||tabLine(l))){linkStatus('No chords or tablature detected. Copy the whole chord sheet, including chords and lyrics.');return}if(el('eb').value.trim()&&el('eb').value.trim()!==t.trim()&&!confirm('Replace the current song text?'))return;clearImportFeedback();if(!editing)el('sourceUrl').value='';el('eb').value=lines.join('\n');el('ek').value='';keyIsEstimate=true;el('manualPaste').hidden=!editing;previewSong();linkStatus('Song pasted. Add the title and artist if needed, then save.')}
+function applyPacket(p){if(!p||p.format!=='charlotte-songbook-link-v1'||typeof p.text!=='string'||!p.text.trim()||p.text.length>100000)throw Error('Invalid Songbook clipboard data.');let u=validSource(p.source);if(!u)throw Error('Invalid website source link.');let lines=normalise(p.text);if(!lines.some(l=>chordLine(l)||tabLine(l)))throw Error('No chord lines detected. Copy the complete chord sheet and try again.');if(el('eb').value.trim()&&el('eb').value.trim()!==p.text.trim()&&!confirm('Replace the current song text?'))return false;clearImportFeedback();el('sourceUrl').value=u.href;el('et').value=String(p.title||'').slice(0,250);el('ea').value=String(p.artist||'').slice(0,250);seedLink(u);el('ek').value=p.key||'';keyIsEstimate=!p.key;el('eb').value=lines.join('\n');el('manualPaste').hidden=!editing;previewSong();linkStatus('Song imported. Check the details and save.');return true}
+function ingestClipboard(t){t=String(t||'');if(!t.trim()){linkStatus('Clipboard is empty. Run Share to Songbook in Safari first.');return}if(t.startsWith('Songbook: ')){linkStatus(/Open a UkuTabs song/i.test(t)?'Your shortcut is still the old UkuTabs-only version. Open Settings → Safari shortcut, copy the updated script, and replace the JavaScript action in Shortcuts.':t);return}let p;try{p=JSON.parse(t)}catch{}if(p?.format==='charlotte-songbook-link-v1'){try{applyPacket(p)}catch(e){linkStatus(e.message)}return}if(t.includes('charlotte-songbook-link-v1')){linkStatus('Could not read the shortcut data. Run Share to Songbook again.');return}let u=validSource(t);if(u||/^https?:\/\/\S+$/i.test(t.trim())){pastedUrl=u;el('openPastedLink').hidden=!u;linkStatus('That’s a link, not the song. Open it in Safari, tap Share → Share to Songbook, then paste again.');return}let lines=normalise(t);if(!lines.some(l=>chordLine(l)||tabLine(l))){linkStatus('No chords or tablature detected. Select the complete chord sheet in Safari and run Share to Songbook again, or paste plain-text chords and lyrics.');return}if(el('eb').value.trim()&&el('eb').value.trim()!==t.trim()&&!confirm('Replace the current song text?'))return;clearImportFeedback();if(!editing)el('sourceUrl').value='';el('eb').value=lines.join('\n');el('ek').value='';keyIsEstimate=true;el('manualPaste').hidden=!editing;previewSong();linkStatus('Song pasted. Add the title and artist if needed, then save.')}
 function handlePacketPaste(e){let t=e.clipboardData?.getData('text/plain')||'';if(!t.trim())return;if(!editing||t.includes('charlotte-songbook-link-v1')||/^https?:\/\/\S+$/i.test(t.trim())){e.preventDefault();ingestClipboard(t)}}
 async function pasteSongClipboard(){try{ingestClipboard(await navigator.clipboard.readText())}catch{showPasteBox();linkStatus('Clipboard access is unavailable. Tap and hold in the song box, then choose Paste.')}}
-async function copyShortcut(){try{await navigator.clipboard.writeText(SHORTCUT);el('shortcutStatus').textContent='Shortcut script copied.'}catch{el('shortcutCode').focus();el('shortcutCode').select();el('shortcutStatus').textContent='Select and copy the script manually.'}}
+async function copyShortcut(){try{await navigator.clipboard.writeText(SHORTCUT);el('shortcutStatus').textContent='Shortcut script copied.'}catch{el('shortcutSetup').open=true;el('shortcutCode').focus();el('shortcutCode').select();el('shortcutStatus').textContent='Select and copy the script manually.'}}
 let editOriginal='';function edit(id){stop();linkStatus('');editing=id;keyIsEstimate=false;clearImportFeedback();el('editOptions').hidden=!id;el('addImport').hidden=!!id;el('manualPaste').hidden=!id;el('cleanFormatting').hidden=!id;el('songDetails').hidden=!id;el('recommendPanel').hidden=true;let sel=el('saveSet');sel.replaceChildren(new Option('Just my library',''));Object.keys(sets).forEach(k=>sel.add(new Option(k,k)));let s=songs.find(x=>x.id===id)||{};el('sourceUrl').value=s.source||'';el('editorTitle').textContent=id?'Edit song':'Add a song';el('deleteEdit').hidden=!id;el('preview').hidden=true;el('target').value='';for(let [k,v] of Object.entries({et:s.title,ea:s.artist,ek:s.key,es:s.strum||'↓ · ↓ ↑ · ↑ ↓ ↑',eb:s.lines?.join('\n')}))el(k).value=v||'';if(s.key&&!el('ek').value){let o=document.createElement('option');o.value=s.key;o.textContent=s.key;el('ek').append(o);el('ek').value=s.key}show('editor');previewSong();editOriginal=editorSnapshot()}function editorSnapshot(){return ['et','ea','ek','es','eb','sourceUrl'].map(k=>el(k).value).join('\u0001')}function leaveEditor(){if(editorSnapshot()!==editOriginal&&!confirm('Discard unsaved changes?'))return;home()}function saveEdit(){if(el('target').value){linkStatus('Apply the key change or choose Keep key first.');return}if(el('saveSong').disabled)return;let title=el('et').value.trim();if(!title)return alert('Enter a title');let lines=normalise(el('eb').value);if(!lines.some(l=>l.trim()))return alert('Paste or enter your chords and lyrics first.');let existingSong=songs.find(x=>x.id===editing)||{};let s={...existingSong,id:editing||uid(),title,artist:el('ea').value.trim(),key:el('ek').value,strum:el('es').value,lines,source:validSource(el('sourceUrl').value)?.href||'',fav:songs.find(x=>x.id===editing)?.fav||false};let duplicate=songs.find(x=>x.id!==editing&&x.title.toLowerCase()===s.title.toLowerCase()&&String(x.artist||'').toLowerCase()===s.artist.toLowerCase());if(duplicate){if(!confirm('Replace the existing arrangement for “'+s.title+'”?'))return;let oldId=editing;s.id=duplicate.id;s.fav=s.fav||duplicate.fav;if(oldId)for(let k in sets)sets[k]=[...new Set(sets[k].map(id=>id===oldId?s.id:id))];songs=songs.filter(x=>x.id!==oldId)}songs=songs.filter(x=>x.id!==s.id);songs.push(s);let selected=el('saveSet').value;if(Object.hasOwn(sets,selected)&&!sets[selected].includes(s.id))sets[selected].push(s.id);persist();openSong(s.id);toast('Song saved')}function removeSong(){if(editing)deleteById(editing)}function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({songs,sets})],{type:'application/json'}));a.download='songbook-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}el('file').onchange=function(){let file=this.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(String(r.result).replace(/^\uFEFF/,''));let a=Array.isArray(d)&&d.every(x=>typeof x==='string')?[{title:'Three Little Birds',artist:'Bob Marley',key:'C',strum:'· ↑ · ↑ · ↑ · ↑',lines:d}]:Array.isArray(d)?d:d.songs||[d];if(!a.every(s=>typeof s.title==='string'&&Array.isArray(s.lines)&&s.lines.every(l=>typeof l==='string')))throw Error('Invalid song format');let remap=new Map();for(let s of a){let existing=songs.find(x=>x.title===s.title&&x.artist===s.artist);if(existing){if(s.id)remap.set(s.id,existing.id);Object.assign(existing,s,{id:existing.id})}else{let id=s.id&&!songs.some(x=>x.id===s.id)?s.id:uid();if(s.id)remap.set(s.id,id);songs.push({...s,id})}}if(d.sets&&typeof d.sets==='object'&&!Array.isArray(d.sets)){for(let [k,ids] of Object.entries(d.sets)){if(!validName(k)||!Array.isArray(ids))continue;sets[k]=[...new Set([...(sets[k]||[]),...ids.map(id=>remap.get(id)||id).filter(id=>songs.some(s=>s.id===id))])]}}persist();home();toast('Imported '+a.length+' '+(a.length===1?'song':'songs'))}catch(e){alert('Import failed: '+e.message)}};r.onerror=()=>alert('Could not read file');r.readAsText(file);this.value=''};initKeys();applyPreferences();el('shortcutCode').value=SHORTCUT;el('eb').addEventListener('paste',handlePacketPaste);el('eb').addEventListener('input',()=>{if(!el('ek').value)keyIsEstimate=true;previewSong()});el('ek').addEventListener('change',()=>{keyIsEstimate=false;previewSong()});home();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 // v2.5: all eight physical strings, no network audio.
 const tunerNotes=[['G4','High G','higher',67],['G3','Low G','lower',55],['C5','High C','higher',72],['C4','Low C','lower',60],['E4','E - first','first',64],['E4','E - second','second',64],['A4','A - first','first',69],['A4','A - second','second',69]].map(([note,label,sub,midi])=>({note,label,sub,hz:440*2**((midi-69)/12)}));
